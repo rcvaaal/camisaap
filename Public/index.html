@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Camisa Gen 2027</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PANTALLA DE AUTENTICACIÓN -->
+<section id="pantallaAuth" class="auth-screen">
+  <div class="auth-container">
+
+    <div class="auth-brand">
+      <span class="badge">GEN 2027</span>
+      <h1>Diseña la camisa de tu generación</h1>
+      <p>Inicia sesión o crea una cuenta para participar.</p>
+    </div>
+
+    <div class="auth-card-app">
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn activo">
+          Iniciar sesión
+        </button>
+
+        <button id="tabRegistro" class="tab-btn">
+          Crear cuenta
+        </button>
+      </div>
+
+      <div id="formLogin" class="auth-form">
+        <h2>Bienvenido</h2>
+
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="correo@ejemplo.com"
+        >
+
+        <input
+          type="password"
+          id="loginClave"
+          placeholder="Contraseña"
+        >
+
+        <button id="btnLogin">
+          Iniciar sesión
+        </button>
+      </div>
+
+      <div id="formRegistro" class="auth-form oculto">
+        <h2>Crear cuenta</h2>
+
+        <input
+          type="text"
+          id="registroNombre"
+          placeholder="Nombre completo"
+        >
+
+        <input
+          type="email"
+          id="registroEmail"
+          placeholder="correo@ejemplo.com"
+        >
+
+        <input
+          type="password"
+          id="registroClave"
+          placeholder="Contraseña"
+        >
+
+        <button id="btnRegistro">
+          Crear cuenta
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="pantallaApp" class="oculto">
+  <header class="hero">
+    <div>
+      <span class="badge">EXPOTEC · GEN 2027</span>
+      <h1>Diseñador de Camisa Gen 2027</h1>
+      <p>Crea, guarda, edita y vota por la línea gráfica de la próxima camisa.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <section class="panel card">
+      <div class="section-title">
+        <h2>Diseña tu camiseta</h2>
+        <p>Selecciona una parte de la camisa y cambia su color.</p>
+      </div>
+
+      <div class="formulario">
+        <input type="hidden" id="camisetaId">
+
+        <label for="nombreDiseno">Nombre del diseño</label>
+        <input type="text" id="nombreDiseno" placeholder="Ej: Camisa Gen 2027 - Edición Limitada">
+
+        <label for="autor">Autor</label>
+        <input type="text" id="autor" placeholder="Ej: Valentina Rosales">
+
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" placeholder="Ej: Diseño inspirado en una paleta juvenil y moderna."></textarea>
+
+        <label for="colorPicker">Color seleccionado</label>
+        <input type="color" id="colorPicker" value="#ffffff">
+
+        <p id="parteActual">Selecciona una parte de la camisa</p>
+
+        <button id="btnGuardar">Guardar diseño</button>
+        <button id="btnActualizar" class="btn-edit oculto">Actualizar diseño</button>
+        <button id="btnCancelar" class="btn-cancel oculto">Cancelar edición</button>
+        <button id="btnLimpiar" class="btn-secondary">Reiniciar colores</button>
+      </div>
+    </section>
+
+    <section class="camiseta-preview card">
+      <section class="camiseta-preview">
+
+
+ <svg id="camisetaSvg" viewBox="0 0 500 520">
+
+           
+                <ellipse
+                    cx="250"
+                    cy="470"
+                    rx="120"
+                    ry="25"
+        
+                />
+
+            
+                <path
+                    id="mangaIzquierda"
+                    class="parte-camiseta"
+                    d="M130 120 L40 180 L80 280 L160 240 Z"
+                    fill="white"
+                    stroke="#4c1d95"
+                    stroke-width="5"
+                />
+
+                
+                <path
+                    id="mangaDerecha"
+                    class="parte-camiseta"
+                    d="M370 120 L460 180 L420 280 L340 240 Z"
+                    fill="white"
+                    stroke="#4c1d95"
+                    stroke-width="5"
+                />
+
+             
+                <path
+                    id="torso"
+                    class="parte-camiseta"
+                    d="M150 120 
+                       Q250 190 350 120 
+                       L390 430 
+                       Q250 485 110 430 Z"
+                    fill="white"
+                    stroke="#4c1d95"
+                    stroke-width="5"
+                />
+
+            
+                <path
+                    id="cuello"
+                    class="parte-camiseta"
+                    d="M200 118 
+                       Q250 180 300 118
+                       Q250 145 200 118"
+                   fill="white"
+                    stroke="#4c1d95"
+                    stroke-width="4"
+                />
+
+            
+                <text
+                    x="250"
+                    y="285"
+                    text-anchor="middle"
+                    font-size="34"
+                    fill="white"
+                    font-weight="700"
+                >
+                    GEN 2027
+                </text>
+
+            </svg>
+
+        </section>
+
+    </section>
+
+
+    <section class="lista-disenos card">
+      <div class="section-title">
+        <h2>Diseños guardados</h2>
+        <p>Administra los diseños registrados en MongoDB.</p>
+      </div>
+
+      <div id="contenedorCamisetas"></div>
+    </section>
+
+  </main>
+</section>
+  <script src="script.js"></script>
+</body>
+</html>
